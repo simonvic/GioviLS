@@ -77,6 +77,34 @@
 
 	</dependencies>
 
+	<profiles>
+		<profile>
+			<id>fast</id>
+			<properties>
+				<maven.test.skip>true</maven.test.skip>
+				<basepom.javadoc.skip>true</basepom.javadoc.skip>
+				<basepom.check.skip-extended>true</basepom.check.skip-extended>
+				<basepom.check.skip-checkstyle>true</basepom.check.skip-checkstyle>
+				<basepom.check.skip-pmd>true</basepom.check.skip-pmd>
+				<basepom.check.skip-license>true</basepom.check.skip-license>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.antlr</groupId>
+						<artifactId>antlr4-maven-plugin</artifactId>
+						<executions>
+							<execution>
+								<id>antlr</id>
+								<phase>none</phase>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+
 	<build>
 		<pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
 			<plugins>
