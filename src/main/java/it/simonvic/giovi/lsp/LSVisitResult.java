@@ -40,19 +40,6 @@ public sealed interface LSVisitResult {
 	public static record Default() implements LSVisitResult {
 	}
 
-	public static record ReservedIdentifier(String identifier) implements LSVisitResult {
-
-		public static final ReservedIdentifier _OUT = new ReservedIdentifier("_out");
-		public static final ReservedIdentifier _IN = new ReservedIdentifier("_in");
-		public static final ReservedIdentifier _COUNT = new ReservedIdentifier("_count");
-		public static final ReservedIdentifier _RANGE = new ReservedIdentifier("_range");
-		public static final ReservedIdentifier _CHARS = new ReservedIdentifier("_chars");
-		public static final ReservedIdentifier _KEYS = new ReservedIdentifier("_keys");
-		public static final ReservedIdentifier _VALUES = new ReservedIdentifier("_values");
-
-	}
-
-
 	public static sealed interface Type extends LSVisitResult {
 
 		public static final TypeAny ANY = new TypeAny();
@@ -96,6 +83,19 @@ public sealed interface LSVisitResult {
 		public default boolean isNarrower(Type other) {
 			return this.equals(other);
 		}
+
+		public static record ReservedIdentifier(String identifier) implements Type {
+
+			public static final ReservedIdentifier _OUT = new ReservedIdentifier("_out");
+			public static final ReservedIdentifier _IN = new ReservedIdentifier("_in");
+			public static final ReservedIdentifier _COUNT = new ReservedIdentifier("_count");
+			public static final ReservedIdentifier _RANGE = new ReservedIdentifier("_range");
+			public static final ReservedIdentifier _CHARS = new ReservedIdentifier("_chars");
+			public static final ReservedIdentifier _KEYS = new ReservedIdentifier("_keys");
+			public static final ReservedIdentifier _VALUES = new ReservedIdentifier("_values");
+
+		}
+
 
 		public static record TypeAny() implements Type {
 
