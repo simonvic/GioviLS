@@ -727,6 +727,11 @@ public class LSVisitor extends GioviExtendedParserBaseVisitor<LSVisitResult> {
 	}
 
 	@Override
+	public LSVisitResult visitAccessKeyParenthesized(AccessKeyParenthesizedContext ctx) {
+		return visit(ctx.getChild(1));
+	}
+
+	@Override
 	public TypeFunction visitExpressionDotRef(ExpressionDotRefContext ctx) {
 		// TODO: ...
 		return TypeFunction.EMPTY;
