@@ -92,6 +92,9 @@ public class LSVisitor extends GioviExtendedParserBaseVisitor<LSVisitResult> {
 				module Thread {
 					sleep(forMS: ms Int) {}
 				}
+				module Files {
+					lines(path Text) => [Text] {}
+				}
 			}
 		}
 		""";
